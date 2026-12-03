@@ -1,10 +1,8 @@
-streamlit>=1.38.0
-pandas>=2.1.0
-plotly>=5.20.0
-openpyxl>=3.1.0
-
-# Optional local AI (no API key; first run downloads a Qwen model):
+streamlit>=1.40.0
+pandas>=2.2.0
+plotly>=5.24.0
+numpy>=1.26.0
 modelscope>=1.20.0
 transformers>=4.45.0
-torch>=2.2.0
-accelerate>=0.30.0
+accelerate>=1.0.0
+safetensors>=0.4.5
