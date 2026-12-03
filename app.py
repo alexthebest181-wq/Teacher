@@ -27,170 +27,238 @@ DB_FILE = Path(__file__).parent / "classroomos_v2.db"
 # DESIGN
 # =========================================================
 
+# ----------------------------- Styling --------------------------------------
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    color-scheme: dark;
+    --text-color: #f1f5ff;
+    --background-color: #0b1020;
+    --secondary-background-color: #131c31;
+    --primary-color: #987cff;
+}
 
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
 }
 
-.stApp {
-    background:
-        radial-gradient(circle at 10% 0%, rgba(84, 74, 190, 0.15), transparent 28%),
-        radial-gradient(circle at 95% 10%, rgba(0, 190, 170, 0.09), transparent 25%),
-        #0b0d17;
-    color: #eef0ff;
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+    background: #0b1020;
+    color: #f1f5ff;
 }
 
-[data-testid="stSidebar"] {
-    background: #101321;
-    border-right: 1px solid #252a40;
-}
-
+/* FIX: make all normal text readable */
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stApp small,
+.stApp strong,
+.stApp b,
+.stApp div,
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stCaption"],
+.stApp [data-testid="stText"],
 [data-testid="stSidebar"] * {
-    color: #e8eaff;
+    color: #e8edff;
 }
 
-h1, h2, h3 {
-    color: #f3f4ff !important;
-    letter-spacing: -0.5px;
-}
-
-p, label, .stMarkdown {
-    color: #c5c9df;
-}
-
-[data-testid="stMetric"] {
-    background: linear-gradient(145deg, #191e31, #131727);
-    border: 1px solid #2a304b;
-    padding: 18px 20px;
-    border-radius: 17px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-}
-
-[data-testid="stMetricLabel"] {
-    color: #9da5c4 !important;
-}
-
-[data-testid="stMetricValue"] {
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.stApp h1, .stApp h2, .stApp h3,
+.stApp h4, .stApp h5, .stApp h6 {
     color: #ffffff !important;
-    font-weight: 800;
+    font-family: 'Manrope', sans-serif !important;
 }
 
-div[data-testid="stForm"] {
-    background: #14192a;
-    border: 1px solid #29304a;
-    padding: 20px;
-    border-radius: 16px;
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg,#111a31 0%,#101629 100%);
+    border-right: 1px solid #25304a;
+}
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #e8edff !important;
 }
 
-.stButton > button {
-    background: linear-gradient(100deg, #7165e8, #5149bd);
-    color: white;
-    border: 0;
+/* Inputs, text boxes and dropdowns */
+.stApp input,
+.stApp textarea,
+.stApp [data-baseweb="input"] input,
+.stApp [data-baseweb="textarea"] textarea {
+    color: #ffffff !important;
+    background-color: #17223b !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+}
+
+.stApp input::placeholder,
+.stApp textarea::placeholder {
+    color: #9eaccb !important;
+    -webkit-text-fill-color: #9eaccb !important;
+}
+
+.stApp [data-baseweb="select"] *,
+.stApp [data-baseweb="popover"] *,
+.stApp [role="option"] {
+    color: #f1f5ff !important;
+}
+
+.stApp [data-baseweb="select"] > div {
+    background-color: #17223b !important;
+}
+
+/* Radio buttons and checkboxes */
+.stApp [data-testid="stRadio"] label,
+.stApp [data-testid="stCheckbox"] label,
+.stApp [data-testid="stToggle"] label {
+    color: #e8edff !important;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    color: #ffffff !important;
+    background-color: #26345b;
+    border: 1px solid #4756a0;
     border-radius: 10px;
     font-weight: 700;
-    min-height: 42px;
 }
 
-.stButton > button:hover {
-    background: linear-gradient(100deg, #8479ff, #6259d8);
-    color: white;
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"] {
+    background: linear-gradient(100deg,#6657e8,#8a5cf6);
+    color: #ffffff !important;
     border: 0;
 }
 
-.stTextInput input, .stNumberInput input,
-.stDateInput input, .stSelectbox div[data-baseweb="select"],
-.stTextArea textarea {
-    background-color: #171c2e !important;
-    color: white !important;
-    border-color: #303752 !important;
-    border-radius: 9px !important;
-}
-
-[data-testid="stDataFrame"] {
-    border: 1px solid #2b3149;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.hero {
-    background: linear-gradient(115deg, #25224e, #182d43 70%, #163b43);
-    border: 1px solid #393d6c;
-    padding: 27px 30px;
-    border-radius: 22px;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-size: 32px;
-    margin: 0;
-}
-
-.hero p {
-    color: #c5c9e8;
-    margin: 7px 0 0 0;
-}
-
-.section-label {
-    color: #8e95bd;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-
-.info-card {
-    background: #171c2e;
-    border: 1px solid #2b314b;
-    padding: 17px;
+/* Metrics */
+div[data-testid="stMetric"] {
+    background: #17223b;
+    border: 1px solid #2b3857;
+    padding: 14px 16px;
     border-radius: 15px;
-    height: 100%;
+}
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] * {
+    color: #c4cde5 !important;
+}
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] * {
+    color: #ffffff !important;
+}
+div[data-testid="stMetricDelta"] * {
+    color: #b8c5e8 !important;
 }
 
-.info-card h3 {
-    font-size: 17px;
-    margin-bottom: 8px;
-}
-
-.info-card p {
-    color: #aeb5d2;
-    font-size: 13px;
-}
-
-.small-muted {
-    color: #929ab9;
-    font-size: 13px;
-}
-
-.chat-hint {
-    background: #171c2e;
-    border: 1px solid #303752;
+/* Data tables */
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+    border: 1px solid #293653;
     border-radius: 12px;
-    padding: 13px 15px;
-    margin-bottom: 8px;
-    color: #cbd0eb;
+}
+[data-testid="stDataFrame"] *,
+[data-testid="stDataEditor"] * {
+    color: #edf2ff !important;
 }
 
-hr {
-    border-color: #292f48;
-}
-
+/* Tabs */
 .stTabs [data-baseweb="tab-list"] {
     gap: 8px;
 }
-
 .stTabs [data-baseweb="tab"] {
-    background: #171c2e;
-    border-radius: 9px;
-    padding: 9px 16px;
+    color: #cbd5ef !important;
+}
+.stTabs [aria-selected="true"] {
+    color: #ffffff !important;
 }
 
-.stTabs [aria-selected="true"] {
-    background: #37336f !important;
+/* Expanders */
+[data-testid="stExpander"] {
+    background: #131c31;
+    border: 1px solid #293653;
+    border-radius: 12px;
 }
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary span {
+    color: #ffffff !important;
+}
+
+/* Alerts and notifications */
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
+    color: #ffffff !important;
+}
+
+/* Chat */
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] span {
+    color: #f1f5ff !important;
+}
+[data-testid="stChatInput"] textarea {
+    color: #ffffff !important;
+    background: #17223b !important;
+}
+
+/* File upload */
+[data-testid="stFileUploader"],
+[data-testid="stFileUploader"] * {
+    color: #e8edff !important;
+}
+
+/* Custom app cards */
+.hero {
+    background: linear-gradient(120deg,#202c52 0%,#252052 55%,#3b2465 100%);
+    border: 1px solid #42416f;
+    border-radius: 22px;
+    padding: 25px 28px;
+    margin-bottom: 22px;
+}
+.hero-kicker { color:#c5ceff !important; font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+.hero-title { font-family:Manrope,sans-serif; font-size:31px; font-weight:800; margin:5px 0 4px; color:#ffffff !important; }
+.hero-sub { color:#e0e5ff !important; font-size:14px; }
+
+.metric-card {
+    background:linear-gradient(145deg,#17223b,#141b30);
+    border:1px solid #2b3857;
+    border-radius:17px;
+    padding:17px 18px;
+    min-height:115px;
+}
+.metric-label { color:#c1cbea !important; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; }
+.metric-value { color:#ffffff !important; font-family:Manrope,sans-serif; font-size:29px; font-weight:800; margin-top:5px; }
+.metric-foot { color:#b0bddb !important; font-size:12px; margin-top:3px; }
+
+.panel {
+    background:#131c31;
+    border:1px solid #293653;
+    border-radius:18px;
+    padding:18px 20px;
+}
+.small-muted { color:#b4c0dc !important; font-size:13px; }
+.pill {
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:30px;
+    background:#26345b;
+    color:#e0e5ff !important;
+    font-size:11px;
+    font-weight:700;
+}
+
+a { color:#b7a5ff !important; }
+hr { border-color:#293653; }
+.block-container { padding-top:1.6rem; padding-bottom:3rem; max-width:1500px; }
+[data-testid="stHeader"] { background:rgba(11,16,32,.85); }
 
 </style>
 """, unsafe_allow_html=True)
